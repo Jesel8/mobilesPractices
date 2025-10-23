@@ -42,6 +42,9 @@ android {
 }
 
 dependencies {
+    val nav_version = "2.9.5"
+
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.coil.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

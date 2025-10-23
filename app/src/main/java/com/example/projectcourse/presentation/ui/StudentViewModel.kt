@@ -5,6 +5,7 @@ import com.example.projectcourse.data.Student
 import com.example.projectcourse.data.StudentRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.UUID
 
 class StudentViewModel(
     private val repo: StudentRepository = StudentRepository()
@@ -17,6 +18,7 @@ class StudentViewModel(
     fun add(name: String, description: String, imageUrl: String) {
         repo.add(
             Student(
+                id = UUID.randomUUID().toString(),
                 name = name.trim(),
                 description = description.trim(),
                 imageUrl = imageUrl.trim()

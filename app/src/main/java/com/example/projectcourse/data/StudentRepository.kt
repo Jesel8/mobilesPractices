@@ -1,27 +1,28 @@
 package com.example.projectcourse.data
 
-import android.R
+// 1. Importa UUID
+import java.util.UUID
 
 class StudentRepository {
     private val _students = mutableListOf(
         //Declaracion inicial en una lista inmutable de todos nuestros alumnos
         Student(
-            "",
-            "Ana Lopez",
-            "Excelente en matematicas",
-            "https://picsum.photos/seed/ana/300/300"
+            id = UUID.randomUUID().toString(), // <-- ID ÚNICO
+            name = "Ana Lopez",
+            description = "Excelente en matematicas",
+            imageUrl = "https://picsum.photos/seed/ana/300/300"
         ),
         Student(
-            "",
-            "Jesel Moreno",
-            "Persona procrastinadora",
-            "https://picsum.photos/seed/bruno/300/300"
+            id = UUID.randomUUID().toString(), // <-- ID ÚNICO
+            name = "Jesel Moreno",
+            description = "Persona procrastinadora",
+            imageUrl = "https://picsum.photos/seed/bruno/300/300"
         ),
         Student(
-            "",
-            " Paola Rojas",
-            "Estudiante de administracion",
-            "https://picsum.photos/seed/carla/300/300"
+            id = UUID.randomUUID().toString(), // <-- ID ÚNICO
+            name = " Paola Rojas",
+            description = "Estudiante de administracion",
+            imageUrl = "https://picsum.photos/seed/carla/300/300"
         )
     )
 
@@ -38,6 +39,7 @@ class StudentRepository {
     }
 
     fun delete(id: String) {
-        _students.removeAll { _students.removeAll { it.id == id } }
+        // 2. Corrige la función delete, tenías un removeAll anidado
+        _students.removeAll { it.id == id }
     }
 }

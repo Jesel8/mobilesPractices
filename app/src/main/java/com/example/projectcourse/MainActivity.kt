@@ -4,75 +4,63 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.projectcourse.ui.theme.ProjectCourseTheme
-import org.w3c.dom.Text
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.practica4a.ui.screens.DashboardScreen
+import com.example.projectcourse.presentation.ui.NavRoutes
+import com.example.projectcourse.presentation.ui.StudentViewModel
+import com.example.projectcourse.presentation.ui.screens.AddScreen
+import com.example.projectcourse.presentation.ui.screens.DetailsScreen
+import com.example.projectcourse.presentation.ui.screens.EditScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MyComponent()
+            App()
         }
     }
 }
 
-//Componente reutilizable en el cual se le esta aplicando un layout
 @Composable
-fun MyComponent() {
-    Row(modifier = Modifier.padding(8.dp)) {
-        MyImage()
-        MyTexts()
+fun App() {
+    val nav = rememberNavController()
+    val vm: StudentViewModel = viewModel()
+
+    NavHost(nav, startDestination = NavRoutes.DASHBOARD) {
+        composable(NavRoutes.DASHBOARD) {
+            DashboardScreen(vm, onAdd = { nav.navigate(NavRoutes.ADD) }) { id ->
+                nav.navigate(NavRoutes.details(id))
+            }
+        }
+        composable(
+            "${NavRoutes.DETAILS}/{id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) {
+            val id = it.arguments?.getString("id") ?: ""
+            DetailsScreen(
+                id, vm, onBack = { nav.popBackStack() },
+                onEdit = { nav.navigate(NavRoutes.edit(it)) },
+                onDeleteDone = { nav.popBackStack() })
+        }
+        composable(NavRoutes.ADD) {
+            AddScreen(
+                vm,
+                onSaved = { nav.popBackStack() },
+                onCancel = { nav.popBackStack() })
+        }
+        composable(
+            "${NavRoutes.EDIT}/{id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) {
+            val id = it.arguments?.getString("id") ?: ""
+            EditScreen(id, vm, onSaved = { nav.popBackStack() }, onCancel = { nav.popBackStack() })
+        }
     }
-}
-
-//Componente reutilizable para poder agrupar textos a manera de columnas
-@Composable
-fun MyTexts() {
-    Column(modifier = Modifier.padding(8.dp)) {
-        MyText("Hola Jetpack Compose")
-        Spacer(modifier = Modifier.height(8.dp))
-        MyText("Preparado?")
-    }
-}
-
-//Componente reutilizable con imagen definida
-@Composable
-fun MyImage() {
-    Image(
-        painterResource(R.drawable.ic_launcher_foreground),
-        "Mi imagen de prueba",
-        modifier = Modifier.background(
-            Color.Gray
-        )
-    )
-}
-
-//Componente reutilizable de tipo Text
-@Composable
-fun MyText(text: String) {
-    Text(text)
-}
-
-
-@Preview
-@Composable
-fun PreviewContent() {
-    MyComponent()
 }
